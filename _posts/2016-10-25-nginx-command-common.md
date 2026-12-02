@@ -13,7 +13,7 @@ tags:
 > "内容来自书本[^1]和网络"
 
 ### 配置说明
-~~~
+
 1. location [ = \| ~ \| ~* \| ^~ ] uri {...}
    1) 概述
        a. 不含正则表达式uri称为“标准uri”，使用正则表达式的uri称为“正则uri”.
@@ -49,6 +49,14 @@ tags:
 3. proxy_pass
      1) 概述
         note:proxy_pass会用新的URI替代旧的URI，尤其需要注意‘\’（根目录会自动添加\）
+
+| location | proxy_pass                 | request             | received by upstream |
+|----------|----------------------------|---------------------|----------------------|
+| /webapp/ | http://localhost:5000/api/ | /webapp/foo?bar=baz | /api/foo?bar=baz     |
+| /webapp/ | http://localhost:5000/api  | /webapp/foo?bar=baz | /apifoo?bar=baz      |
+| /webapp  | http://localhost:5000/api/ | /webapp/foo?bar=baz | /api//foo?bar=baz    |
+| /webapp  | http://localhost:5000/api  | /webapp/foo?bar=baz | /api/foo?bar=baz     |
+| /webapp  | http://localhost:5000/api  | /webappfoo?bar=baz  | /apifoo?bar=baz      |
 
 4. 缓存
      1) 概述
@@ -102,11 +110,8 @@ tags:
           默认只包含一个unix目录，其中存放的源代码是针对“类Unix系统”，如Solaris、FreeBSD
           等的特殊情况，进行实现
 
-~~~
 
-~~~
 8. nginx内置变量
-~~~
 
 | name                         |explain|
 |:------------------------------|:--------------------------------------------------------------------------------------|
